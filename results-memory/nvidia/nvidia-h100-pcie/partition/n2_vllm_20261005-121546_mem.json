@@ -1,0 +1,76 @@
+{
+ "schema_version": "mem-0.1",
+ "kind": "memory",
+ "source": "logs",
+ "captured_at": "2026-10-05T12:15:46+00:00",
+ "mode": "partition",
+ "n": 2,
+ "engine": "vllm",
+ "model": "Qwen/Qwen3-1.7B",
+ "env": {
+  "vendor": "nvidia",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA H100 PCIe",
+    "vram_mb": 81559.0
+   }
+  ],
+  "mig_profiles": [
+   "3g.40gb",
+   "3g.40gb"
+  ]
+ },
+ "layout": [
+  "3g.40gb",
+  "3g.40gb"
+ ],
+ "card_used_mib": null,
+ "card_total_mib": 81559.0,
+ "instances": [
+  {
+   "index": 0,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100-run2/partition-n2/instance-0-port8000.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 288992,
+    "max_concurrency": 35.28,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 40448.0,
+    "budget_mib": 36403.2,
+    "utilization": 0.9,
+    "kv_mib": 31610.9,
+    "working_mib": 1536.0
+   },
+   "process_mib": null
+  },
+  {
+   "index": 1,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100-run2/partition-n2/instance-1-port8001.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 288992,
+    "max_concurrency": 35.28,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 40448.0,
+    "budget_mib": 36403.2,
+    "utilization": 0.9,
+    "kv_mib": 31610.9,
+    "working_mib": 1536.0
+   },
+   "process_mib": null
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "schema_version": "mem-0.1",
+ "kind": "memory",
+ "source": "census",
+ "captured_at": "2026-10-05T22:17:10+00:00",
+ "mode": "logical",
+ "n": 6,
+ "engine": "llama",
+ "model": "models/qwen3-1.7b/Qwen3-1.7B-Q8_0.gguf",
+ "env": {
+  "vendor": "nvidia",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA H100 PCIe",
+    "vram_mb": 81559.0,
+    "uuid": "GPU-00000000-0000-0000-0000-000000000001",
+    "driver": "570.195.03"
+   }
+  ],
+  "mig_devices": [],
+  "amd_partition": null,
+  "cuda_version": "12.8",
+  "rocm_version": null,
+  "os": "Linux 6.14.0-37-generic",
+  "python": "3.12.3",
+  "engine": "llama",
+  "engine_version": null,
+  "harness_git": null,
+  "mig_profiles": []
+ },
+ "layout": [],
+ "pinned": {
+  "max_model_len": 8192,
+  "max_num_batched_tokens": 8192,
+  "chunked_prefill": true,
+  "dtype": "bfloat16",
+  "seed": 1,
+  "enforce_eager": false,
+  "attention_backend": null,
+  "gpu_mem_util": 0.9,
+  "served_name": "bench",
+  "no_think": true,
+  "prefix_cache": false,
+  "llama_ngl": 999,
+  "llama_flash_attn": false,
+  "llama_unified_kv": true,
+  "llama_log_verbosity": 5
+ },
+ "card_used_before_mib": 0.0,
+ "card_used_mib": 7743.0,
+ "card_total_mib": 81559.0,
+ "instances": [
+  {
+   "index": 0,
+   "device": "0",
+   "mem_fraction": 0.9,
+   "max_num_seqs": 6,
+   "log": "instance-0-port8000.log",
+   "parsed": {
+    "engine": "llama",
+    "source": "llama.cpp start-up log",
+    "weights_mib": 1743.77,
+    "kv_mib": 5376.0,
+    "working_mib": 100.8,
+    "kv_tokens": 49152,
+    "kv_seqs": 6,
+    "host_ram_mib": 383.3,
+    "device_total_mib": null,
+    "budget_mib": null
+   },
+   "process_mib": 7734.0
+  }
+ ]
+}

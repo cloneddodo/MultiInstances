@@ -1,0 +1,231 @@
+{
+ "schema_version": "0.2",
+ "run_id": "partition-n3-vllm-20261005-000132-launchfail",
+ "started_at": "2026-10-05T00:01:32+00:00",
+ "finished_at": "2026-10-05T00:01:32+00:00",
+ "mode": "partition",
+ "n": 3,
+ "engine": "vllm",
+ "sequential_control": false,
+ "model": {
+  "id": "Qwen/Qwen3-1.7B",
+  "revision": null,
+  "dtype": "bfloat16",
+  "quantisation": null
+ },
+ "env": {
+  "vendor": "nvidia",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA H100 PCIe",
+    "vram_mb": 81559.0,
+    "uuid": "GPU-00000000-0000-0000-0000-000000000001",
+    "driver": "570.195.03"
+   }
+  ],
+  "mig_devices": [
+   "MIG-00000000-0000-0000-0000-000000000011",
+   "MIG-00000000-0000-0000-0000-000000000013",
+   "MIG-00000000-0000-0000-0000-000000000012"
+  ],
+  "amd_partition": null,
+  "cuda_version": "12.8",
+  "rocm_version": null,
+  "os": "Linux 6.14.0-37-generic",
+  "python": "3.12.3",
+  "engine": "vllm",
+  "engine_version": "0.30.0+cu129",
+  "harness_git": null
+ },
+ "config": {
+  "pinned": {
+   "max_model_len": 8192,
+   "max_num_batched_tokens": 8192,
+   "chunked_prefill": true,
+   "dtype": "bfloat16",
+   "seed": 1,
+   "enforce_eager": false,
+   "attention_backend": null,
+   "gpu_mem_util": 0.9,
+   "served_name": "bench",
+   "no_think": true,
+   "prefix_cache": false,
+   "llama_ngl": 999,
+   "llama_flash_attn": false,
+   "llama_unified_kv": false
+  },
+  "probe": {
+   "seed": 1,
+   "lengths": [
+    1024,
+    2048,
+    4096,
+    8192
+   ],
+   "items_per_cell": 20,
+   "max_tokens": 96,
+   "fields": [
+    "r05",
+    "r50",
+    "r95",
+    "ops",
+    "sum"
+   ]
+  },
+  "cli": {
+   "cmd": "run",
+   "mode": "partition",
+   "n": "3",
+   "engine": "vllm",
+   "model": "Qwen/Qwen3-1.7B",
+   "revision": null,
+   "quant": null,
+   "vendor": "auto",
+   "devices": null,
+   "base_port": 8000,
+   "mps": false,
+   "max_model_len": 8192,
+   "max_num_batched_tokens": 8192,
+   "no_chunked_prefill": false,
+   "dtype": "bfloat16",
+   "seed": 1,
+   "enforce_eager": false,
+   "attention_backend": null,
+   "gpu_mem_util": 0.9,
+   "llama_unified_kv": false,
+   "llama_flash_attn": false,
+   "prefix_cache": false,
+   "no_think": true,
+   "lengths": "1024,2048,4096,8192",
+   "items": 20,
+   "max_tokens": 96,
+   "timeout": 600,
+   "sequential": false,
+   "tokenizer": null,
+   "chars_per_token": null,
+   "results_root": "/home/user/MultiInstances/results",
+   "log_dir": "/home/user/MultiInstances/logs",
+   "health_timeout": 900,
+   "sample_interval": 1.0,
+   "skip_launch": false,
+   "allow_busy": false
+  },
+  "launch_failed": true,
+  "launch_error": "RuntimeError: instance 1 exited early, see /home/user/MultiInstances/logs/partition-n3/instance-1-port8001.log",
+  "launch_log_tail": "--- instance 0 (/home/user/MultiInstances/logs/partition-n3/instance-0-port8000.log) ---\n(APIServer pid=104144) WARNING 10-05 00:01:31 [utils.py:657] [shutdown] Process manager: force killing remaining process EngineCore pid 104217\n(APIServer pid=104144) INFO 10-05 00:01:31 [core_client.py:748] [shutdown] MPClient: engine manager stopped\n(APIServer pid=104144) INFO 10-05 00:01:31 [core_client.py:749] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=104144) INFO 10-05 00:01:31 [core_client.py:751] [shutdown] MPClient: complete\n(APIServer pid=104144) INFO 10-05 00:01:31 [launcher.py:154] [shutdown] API server: engine client stopped\n(APIServer pid=104144) INFO 10-05 00:01:31 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=104144) INFO 10-05 00:01:31 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server\n(APIServer pid=104144) INFO:     Shutting down\n(APIServer pid=104144) INFO:     Waiting for application shutdown.\n(APIServer pid=104144) INFO:     Application shutdown complete.\n/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n--- instance 1 (/home/user/MultiInstances/logs/partition-n3/instance-1-port8001.log) ---\n(APIServer pid=104704)                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=104704)   File \"/home/user/MultiInstances/.venv/lib/python3.12/site-packages/vllm/platforms/cuda.py\", line 202, in wrapper\n(APIServer pid=104704)     return fn(*args, **kwargs)\n(APIServer pid=104704)            ^^^^^^^^^^^^^^^^^^^\n(APIServer pid=104704)   File \"/home/user/MultiInstances/.venv/lib/python3.12/site-packages/vllm/platforms/cuda.py\", line 796, in get_device_capability\n(APIServer pid=104704)     handle = pynvml.nvmlDeviceGetHandleByIndex(physical_device_id)\n(APIServer pid=104704)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=104704)   File \"/home/user/MultiInstances/.venv/lib/python3.12/site-packages/vllm/third_party/pynvml.py\", line 2609, in nvmlDeviceGetHandleByIndex\n(APIServer pid=104704)     _nvmlCheckReturn(ret)\n(APIServer pid=104704)   File \"/home/user/MultiInstances/.venv/lib/python3.12/site-packages/vllm/third_party/pynvml.py\", line 1047, in _nvmlCheckReturn\n(APIServer pid=104704)     raise NVMLError(ret)\n(APIServer pid=104704) vllm.third_party.pynvml.NVMLError_InvalidArgument: Invalid Argument\n"
+ },
+ "instances": [
+  {
+   "index": 0,
+   "port": 8000,
+   "device": "MIG-00000000-0000-0000-0000-000000000011",
+   "mem_fraction": 0.9,
+   "max_num_seqs": 1,
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "MIG-00000000-0000-0000-0000-000000000011"
+   },
+   "cmd": [
+    "vllm",
+    "serve",
+    "Qwen/Qwen3-1.7B",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--served-model-name",
+    "bench",
+    "--gpu-memory-utilization",
+    "0.9",
+    "--max-model-len",
+    "8192",
+    "--max-num-seqs",
+    "1",
+    "--max-num-batched-tokens",
+    "8192",
+    "--dtype",
+    "bfloat16",
+    "--seed",
+    "1",
+    "--enable-chunked-prefill",
+    "--no-enable-prefix-caching"
+   ],
+   "log_path": "/home/user/MultiInstances/logs/partition-n3/instance-0-port8000.log"
+  },
+  {
+   "index": 1,
+   "port": 8001,
+   "device": "MIG-00000000-0000-0000-0000-000000000013",
+   "mem_fraction": 0.9,
+   "max_num_seqs": 1,
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "MIG-00000000-0000-0000-0000-000000000013"
+   },
+   "cmd": [
+    "vllm",
+    "serve",
+    "Qwen/Qwen3-1.7B",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8001",
+    "--served-model-name",
+    "bench",
+    "--gpu-memory-utilization",
+    "0.9",
+    "--max-model-len",
+    "8192",
+    "--max-num-seqs",
+    "1",
+    "--max-num-batched-tokens",
+    "8192",
+    "--dtype",
+    "bfloat16",
+    "--seed",
+    "1",
+    "--enable-chunked-prefill",
+    "--no-enable-prefix-caching"
+   ],
+   "log_path": "/home/user/MultiInstances/logs/partition-n3/instance-1-port8001.log"
+  },
+  {
+   "index": 2,
+   "port": 8002,
+   "device": "MIG-00000000-0000-0000-0000-000000000012",
+   "mem_fraction": 0.9,
+   "max_num_seqs": 1,
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "MIG-00000000-0000-0000-0000-000000000012"
+   },
+   "cmd": [
+    "vllm",
+    "serve",
+    "Qwen/Qwen3-1.7B",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8002",
+    "--served-model-name",
+    "bench",
+    "--gpu-memory-utilization",
+    "0.9",
+    "--max-model-len",
+    "8192",
+    "--max-num-seqs",
+    "1",
+    "--max-num-batched-tokens",
+    "8192",
+    "--dtype",
+    "bfloat16",
+    "--seed",
+    "1",
+    "--enable-chunked-prefill",
+    "--no-enable-prefix-caching"
+   ],
+   "log_path": ""
+  }
+ ],
+ "items": [],
+ "telemetry": [],
+ "summary": {}
+}

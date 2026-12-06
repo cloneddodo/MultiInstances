@@ -1,0 +1,180 @@
+{
+ "schema_version": "mem-0.1",
+ "kind": "memory",
+ "source": "logs",
+ "captured_at": "2026-10-05T12:15:45+00:00",
+ "mode": "process",
+ "n": 7,
+ "engine": "vllm",
+ "model": "Qwen/Qwen3-1.7B",
+ "env": {
+  "vendor": "nvidia",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA H100 PCIe",
+    "vram_mb": 81559.0
+   }
+  ],
+  "mig_profiles": []
+ },
+ "layout": [],
+ "card_used_mib": null,
+ "card_total_mib": 81559.0,
+ "instances": [
+  {
+   "index": 0,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100/process-n7/instance-0-port8000.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 58336,
+    "max_concurrency": 7.12,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 81090.6,
+    "budget_mib": 10424.3,
+    "utilization": 0.1286,
+    "kv_mib": 6379.5,
+    "working_mib": 798.7
+   },
+   "process_mib": null
+  },
+  {
+   "index": 1,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100/process-n7/instance-1-port8001.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 58336,
+    "max_concurrency": 7.12,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 81090.6,
+    "budget_mib": 10424.3,
+    "utilization": 0.1286,
+    "kv_mib": 6379.5,
+    "working_mib": 798.7
+   },
+   "process_mib": null
+  },
+  {
+   "index": 2,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100/process-n7/instance-2-port8002.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 58336,
+    "max_concurrency": 7.12,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 81090.6,
+    "budget_mib": 10424.3,
+    "utilization": 0.1286,
+    "kv_mib": 6379.5,
+    "working_mib": 798.7
+   },
+   "process_mib": null
+  },
+  {
+   "index": 3,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100/process-n7/instance-3-port8003.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 58336,
+    "max_concurrency": 7.12,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 81090.6,
+    "budget_mib": 10424.3,
+    "utilization": 0.1286,
+    "kv_mib": 6379.5,
+    "working_mib": 798.7
+   },
+   "process_mib": null
+  },
+  {
+   "index": 4,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100/process-n7/instance-4-port8004.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 58336,
+    "max_concurrency": 7.12,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 81090.6,
+    "budget_mib": 10424.3,
+    "utilization": 0.1286,
+    "kv_mib": 6379.5,
+    "working_mib": 798.7
+   },
+   "process_mib": null
+  },
+  {
+   "index": 5,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100/process-n7/instance-5-port8005.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 58336,
+    "max_concurrency": 7.12,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 81090.6,
+    "budget_mib": 10424.3,
+    "utilization": 0.1286,
+    "kv_mib": 6379.5,
+    "working_mib": 798.7
+   },
+   "process_mib": null
+  },
+  {
+   "index": 6,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100/process-n7/instance-6-port8006.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 58336,
+    "max_concurrency": 7.12,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 81090.6,
+    "budget_mib": 10424.3,
+    "utilization": 0.1286,
+    "kv_mib": 6379.5,
+    "working_mib": 798.7
+   },
+   "process_mib": null
+  }
+ ]
+}

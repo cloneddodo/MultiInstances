@@ -1,0 +1,48 @@
+{
+ "schema_version": "mem-0.1",
+ "kind": "memory",
+ "source": "logs",
+ "captured_at": "2026-10-05T12:15:45+00:00",
+ "mode": "logical",
+ "n": 2,
+ "engine": "vllm",
+ "model": "Qwen/Qwen3-1.7B",
+ "env": {
+  "vendor": "nvidia",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA H100 PCIe",
+    "vram_mb": 81559.0
+   }
+  ],
+  "mig_profiles": []
+ },
+ "layout": [],
+ "card_used_mib": null,
+ "card_total_mib": 81559.0,
+ "instances": [
+  {
+   "index": 0,
+   "device": null,
+   "mem_fraction": null,
+   "max_num_seqs": null,
+   "log": "logs-h100/logical-n2/instance-0-port8000.log",
+   "parsed": {
+    "engine": "vllm",
+    "source": "vLLM start-up log",
+    "weights_mib": 3297.3,
+    "kv_tokens": 622800,
+    "max_concurrency": 76.03,
+    "concurrency_tokens": 8192,
+    "host_ram_mib": null,
+    "device_total_mib": 81090.6,
+    "budget_mib": 72980.5,
+    "utilization": 0.9,
+    "kv_mib": 68116.5,
+    "working_mib": 1597.4
+   },
+   "process_mib": null
+  }
+ ]
+}

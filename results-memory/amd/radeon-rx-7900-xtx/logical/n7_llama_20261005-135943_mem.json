@@ -1,0 +1,97 @@
+{
+ "schema_version": "mem-0.1",
+ "kind": "memory",
+ "source": "census",
+ "captured_at": "2026-10-05T13:59:43+00:00",
+ "mode": "logical",
+ "n": 7,
+ "engine": "llama",
+ "model": "models/qwen3-1.7b/Qwen3-1.7B-Q8_0.gguf",
+ "env": {
+  "vendor": "amd",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "Radeon RX 7900 XTX",
+    "vram_mb": 24560.0,
+    "driver": null,
+    "raw": {
+     "VRAM Total Memory (B)": "25753026560",
+     "VRAM Total Used Memory (B)": "710737920",
+     "Card Series": "Radeon RX 7900 XTX",
+     "Card Model": "0x744c",
+     "Card Vendor": "Advanced Micro Devices, Inc. [AMD/ATI]",
+     "Card SKU": "EXT95848",
+     "Subsystem ID": "0x2422",
+     "Device Rev": "0xc8",
+     "Node ID": "1",
+     "GUID": "redacted",
+     "GFX Version": "gfx1100"
+    }
+   }
+  ],
+  "mig_devices": [],
+  "amd_partition": {
+   "gpu_data": [
+    {
+     "gpu": 0,
+     "partition": {
+      "accelerator_partition": "N/A",
+      "memory_partition": "N/A",
+      "partition_id": 0
+     }
+    }
+   ]
+  },
+  "cuda_version": null,
+  "rocm_version": "7.2.0",
+  "os": "Linux 6.17.0-35-generic",
+  "python": "3.12.3",
+  "engine": "llama",
+  "engine_version": null,
+  "harness_git": null
+ },
+ "layout": [],
+ "pinned": {
+  "max_model_len": 8192,
+  "max_num_batched_tokens": 8192,
+  "chunked_prefill": true,
+  "dtype": "bfloat16",
+  "seed": 1,
+  "enforce_eager": false,
+  "attention_backend": null,
+  "gpu_mem_util": 0.9,
+  "served_name": "bench",
+  "no_think": true,
+  "prefix_cache": false,
+  "llama_ngl": 999,
+  "llama_flash_attn": false,
+  "llama_unified_kv": true,
+  "llama_log_verbosity": 5
+ },
+ "card_used_before_mib": 677.8,
+ "card_used_mib": 9124.9,
+ "card_total_mib": 24560.0,
+ "instances": [
+  {
+   "index": 0,
+   "device": "0",
+   "mem_fraction": 0.9,
+   "max_num_seqs": 7,
+   "log": "instance-0-port8000.log",
+   "parsed": {
+    "engine": "llama",
+    "source": "llama.cpp start-up log",
+    "weights_mib": 1743.77,
+    "kv_mib": 6272.0,
+    "working_mib": 105.23,
+    "kv_tokens": 57344,
+    "kv_seqs": 7,
+    "host_ram_mib": 384.12,
+    "device_total_mib": null,
+    "budget_mib": null
+   },
+   "process_mib": null
+  }
+ ]
+}

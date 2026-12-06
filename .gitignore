@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Run-time output. Server logs record absolute paths, user names and addresses:
+# keep them out of version control.
+logs/
+logs-*/
+*.log
+
+# Model weights and downloads
+models/
+*.gguf
+*.safetensors
+
+# Generated reports: rebuild with `python -m bench report` or `consolidated`.
+# A report prints launch commands and log excerpts, so read yours before sharing it.
+docs/*.html
+
+# Local odds and ends
+.env
+*.zip
+*.tgz
+.DS_Store

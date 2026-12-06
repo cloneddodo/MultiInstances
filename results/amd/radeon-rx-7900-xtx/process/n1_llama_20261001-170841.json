@@ -1,0 +1,958 @@
+{
+ "schema_version": "0.2",
+ "run_id": "process-n1-llama-20261001-170811",
+ "started_at": "2026-10-01T17:08:11+00:00",
+ "finished_at": "2026-10-01T17:08:41+00:00",
+ "mode": "process",
+ "n": 1,
+ "engine": "llama",
+ "sequential_control": false,
+ "model": {
+  "id": "models/qwen3-1.7b/Qwen3-1.7B-Q8_0.gguf",
+  "revision": null,
+  "dtype": "bfloat16",
+  "quantisation": null
+ },
+ "env": {
+  "vendor": "amd",
+  "gpus": [
+   {
+    "index": 0,
+    "name": "Radeon RX 7900 XTX",
+    "vram_mb": 24560.0,
+    "driver": null,
+    "raw": {
+     "VRAM Total Memory (B)": "25753026560",
+     "VRAM Total Used Memory (B)": "1336856576",
+     "Card Series": "Radeon RX 7900 XTX",
+     "Card Model": "0x744c",
+     "Card Vendor": "Advanced Micro Devices, Inc. [AMD/ATI]",
+     "Card SKU": "EXT95848",
+     "Subsystem ID": "0x2422",
+     "Device Rev": "0xc8",
+     "Node ID": "1",
+     "GUID": "redacted",
+     "GFX Version": "gfx1100"
+    }
+   }
+  ],
+  "mig_devices": [],
+  "amd_partition": {
+   "gpu_data": [
+    {
+     "gpu": 0,
+     "partition": {
+      "accelerator_partition": "N/A",
+      "memory_partition": "N/A",
+      "partition_id": 0
+     }
+    }
+   ]
+  },
+  "cuda_version": null,
+  "rocm_version": "7.2.0",
+  "os": "Linux 6.17.0-35-generic",
+  "python": "3.12.3",
+  "engine": "llama",
+  "engine_version": null,
+  "harness_git": null
+ },
+ "config": {
+  "pinned": {
+   "max_model_len": 8192,
+   "max_num_batched_tokens": 8192,
+   "chunked_prefill": true,
+   "dtype": "bfloat16",
+   "seed": 1,
+   "enforce_eager": false,
+   "attention_backend": null,
+   "gpu_mem_util": 0.9,
+   "served_name": "bench",
+   "no_think": true,
+   "prefix_cache": false,
+   "llama_ngl": 999,
+   "llama_flash_attn": false,
+   "llama_unified_kv": false
+  },
+  "probe": {
+   "seed": 1,
+   "lengths": [
+    1024,
+    4096,
+    8192
+   ],
+   "items_per_cell": 5,
+   "max_tokens": 96,
+   "overhead_tokens": 49,
+   "safety": 0.98,
+   "token_estimator": "chars/2.640",
+   "fields": [
+    "r05",
+    "r50",
+    "r95",
+    "ops",
+    "sum"
+   ]
+  },
+  "cli": {
+   "cmd": "run",
+   "mode": "process",
+   "n": "1",
+   "engine": "llama",
+   "model": "models/qwen3-1.7b/Qwen3-1.7B-Q8_0.gguf",
+   "revision": null,
+   "quant": null,
+   "vendor": "auto",
+   "devices": null,
+   "base_port": 8000,
+   "mps": false,
+   "max_model_len": 8192,
+   "max_num_batched_tokens": 8192,
+   "no_chunked_prefill": false,
+   "dtype": "bfloat16",
+   "seed": 1,
+   "enforce_eager": false,
+   "attention_backend": null,
+   "gpu_mem_util": 0.9,
+   "llama_unified_kv": false,
+   "llama_flash_attn": false,
+   "prefix_cache": false,
+   "no_think": true,
+   "lengths": "1024,4096,8192",
+   "items": 5,
+   "max_tokens": 96,
+   "timeout": 600,
+   "sequential": false,
+   "tokenizer": null,
+   "results_root": "/home/user/MultiInstances/results",
+   "log_dir": "/home/user/MultiInstances/logs",
+   "health_timeout": 900,
+   "sample_interval": 1.0,
+   "skip_launch": false
+  }
+ },
+ "instances": [
+  {
+   "index": 0,
+   "port": 8000,
+   "device": "0",
+   "mem_fraction": 0.9,
+   "max_num_seqs": 1,
+   "env": {
+    "HIP_VISIBLE_DEVICES": "0",
+    "ROCR_VISIBLE_DEVICES": "0"
+   },
+   "cmd": [
+    "llama-server",
+    "-m",
+    "models/qwen3-1.7b/Qwen3-1.7B-Q8_0.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "-ngl",
+    "999",
+    "-c",
+    "8192",
+    "--parallel",
+    "1",
+    "--seed",
+    "1",
+    "--alias",
+    "bench",
+    "--no-webui",
+    "--slot-prompt-similarity",
+    "0",
+    "--reasoning-budget",
+    "0"
+   ],
+   "log_path": "/home/user/MultiInstances/logs/process-n1/instance-0-port8000.log"
+  }
+ ],
+ "items": [
+  {
+   "item_id": "5d3f39f2a3",
+   "L": 1024,
+   "index": 0,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": false,
+    "sum": false
+   },
+   "ttft_ms": 367.53073999989283,
+   "latency_ms": 611.99,
+   "prompt_tokens": 966,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 887,
+   "output_text": "q1: 98332  \nq2: 21053  \nq3: 74718  \nq4: 98332 + 98332 = 196664",
+   "output_sha1": "a6500fe75570",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874491.2682686
+  },
+  {
+   "item_id": "6f98e5e18f",
+   "L": 1024,
+   "index": 1,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": true,
+    "sum": true
+   },
+   "ttft_ms": 417.2686480005723,
+   "latency_ms": 660.51,
+   "prompt_tokens": 978,
+   "completion_tokens": 54,
+   "est_prompt_tokens": 880,
+   "output_text": "q1: 58677  \nq2: 37736  \nq3: 34423  \nq4: 75282 + 16102 = 91384",
+   "output_sha1": "89921c351daa",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874491.880366
+  },
+  {
+   "item_id": "ac7110a996",
+   "L": 1024,
+   "index": 2,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": true,
+    "sum": true
+   },
+   "ttft_ms": 370.6722369997806,
+   "latency_ms": 611.0,
+   "prompt_tokens": 960,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 876,
+   "output_text": "q1: 17937  \nq2: 45754  \nq3: 80116  \nq4: 45754 + 94570 = 140324",
+   "output_sha1": "41ee1308555d",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874492.5409675
+  },
+  {
+   "item_id": "c8e26412ae",
+   "L": 1024,
+   "index": 3,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": true,
+    "sum": true
+   },
+   "ttft_ms": 369.7890189996542,
+   "latency_ms": 612.37,
+   "prompt_tokens": 952,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 884,
+   "output_text": "q1: 29228  \nq2: 58932  \nq3: 94618  \nq4: 94618 + 47148 = 141766",
+   "output_sha1": "568c9f3bc5b9",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874493.1520507
+  },
+  {
+   "item_id": "1e3a10380d",
+   "L": 1024,
+   "index": 4,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": true,
+    "sum": true
+   },
+   "ttft_ms": 371.11555600040447,
+   "latency_ms": 612.67,
+   "prompt_tokens": 957,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 884,
+   "output_text": "q1: 61877  \nq2: 66168  \nq3: 28380  \nq4: 71748 + 66683 = 138431",
+   "output_sha1": "b2f5f46ebae9",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874493.7645164
+  },
+  {
+   "item_id": "8f11b21e93",
+   "L": 4096,
+   "index": 0,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": false,
+    "r50": true,
+    "r95": true,
+    "ops": true,
+    "sum": true
+   },
+   "ttft_ms": 1530.8904280000206,
+   "latency_ms": 1797.72,
+   "prompt_tokens": 3968,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 3893,
+   "output_text": "q1: 59332  \nq2: 95956  \nq3: 37341  \nq4: 37341 + 72758 = 110099",
+   "output_sha1": "b9ad08067e72",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874494.3796487
+  },
+  {
+   "item_id": "47544f6a15",
+   "L": 4096,
+   "index": 1,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": true,
+    "sum": true
+   },
+   "ttft_ms": 1634.6502669994152,
+   "latency_ms": 1902.29,
+   "prompt_tokens": 3950,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 3891,
+   "output_text": "q1: 30972  \nq2: 41708  \nq3: 16806  \nq4: 38635 + 64128 = 102763",
+   "output_sha1": "1f86395d5467",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874496.177471
+  },
+  {
+   "item_id": "870ebdea05",
+   "L": 4096,
+   "index": 2,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": false,
+    "sum": false
+   },
+   "ttft_ms": 1636.1654490001456,
+   "latency_ms": 1902.44,
+   "prompt_tokens": 3958,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 3882,
+   "output_text": "q1: 35644  \nq2: 42286  \nq3: 69880  \nq4: 42286 + 69880 = 112166",
+   "output_sha1": "57fe902ba6bc",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874498.079863
+  },
+  {
+   "item_id": "e262b24cf6",
+   "L": 4096,
+   "index": 3,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": true,
+    "sum": true
+   },
+   "ttft_ms": 1608.0073670000274,
+   "latency_ms": 1875.95,
+   "prompt_tokens": 3985,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 3897,
+   "output_text": "q1: 59198  \nq2: 55600  \nq3: 62536  \nq4: 51119 + 62536 = 113655",
+   "output_sha1": "a0b5ce9afdb9",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874499.982404
+  },
+  {
+   "item_id": "f0293dcf05",
+   "L": 4096,
+   "index": 4,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": false,
+    "sum": false
+   },
+   "ttft_ms": 1637.330952999946,
+   "latency_ms": 1903.51,
+   "prompt_tokens": 3951,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 3880,
+   "output_text": "q1: 97264  \nq2: 53880  \nq3: 73049  \nq4: 97390 + 89764 = 187154",
+   "output_sha1": "8218346a94f3",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874501.8584907
+  },
+  {
+   "item_id": "088232d249",
+   "L": 8192,
+   "index": 0,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": false,
+    "sum": false
+   },
+   "ttft_ms": 3220.6233169999905,
+   "latency_ms": 3514.96,
+   "prompt_tokens": 7912,
+   "completion_tokens": 54,
+   "est_prompt_tokens": 7902,
+   "output_text": "q1: 90070  \nq2: 82890  \nq3: 20054  \nq4: 20054 + 20054 = 40108",
+   "output_sha1": "c484aa454188",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874503.7665145
+  },
+  {
+   "item_id": "67addb8b4e",
+   "L": 8192,
+   "index": 1,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": false,
+    "sum": false
+   },
+   "ttft_ms": 3291.9907789992067,
+   "latency_ms": 3587.61,
+   "prompt_tokens": 7859,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 7914,
+   "output_text": "q1: 47511  \nq2: 80457  \nq3: 11977  \nq4: 76971 + 27954 = 104925",
+   "output_sha1": "023475cf763a",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874507.2815924
+  },
+  {
+   "item_id": "8b1bc3aa6a",
+   "L": 8192,
+   "index": 2,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": false,
+    "r50": true,
+    "r95": true,
+    "ops": true,
+    "sum": true
+   },
+   "ttft_ms": 3362.270884999816,
+   "latency_ms": 3660.87,
+   "prompt_tokens": 7918,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 7908,
+   "output_text": "q1: 31799  \nq2: 77078  \nq3: 36563  \nq4: 31799 + 77078 = 108877",
+   "output_sha1": "40d78fb36199",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874510.8693235
+  },
+  {
+   "item_id": "0c9ae577b5",
+   "L": 8192,
+   "index": 3,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": false,
+    "sum": false
+   },
+   "ttft_ms": 3413.0981019998217,
+   "latency_ms": 3710.46,
+   "prompt_tokens": 8022,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 7913,
+   "output_text": "q1: 31571  \nq2: 75329  \nq3: 76759  \nq4: 76706 + 76759 = 153465",
+   "output_sha1": "59d5801cf8e1",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874514.5303116
+  },
+  {
+   "item_id": "51c5c4c18c",
+   "L": 8192,
+   "index": 4,
+   "stream": 0,
+   "instance": 0,
+   "outcome": "answered",
+   "fields": {
+    "r05": true,
+    "r50": true,
+    "r95": true,
+    "ops": false,
+    "sum": false
+   },
+   "ttft_ms": 3327.933187999406,
+   "latency_ms": 3623.4,
+   "prompt_tokens": 7957,
+   "completion_tokens": 55,
+   "est_prompt_tokens": 7907,
+   "output_text": "q1: 72504  \nq2: 48679  \nq3: 54817  \nq4: 72504 + 54817 = 127321",
+   "output_sha1": "1b674c707861",
+   "http_status": 200,
+   "error": null,
+   "finish_reason": "stop",
+   "truncated": false,
+   "started_at": 1790874518.240881
+  }
+ ],
+ "telemetry": [
+  {
+   "t": 1790874490.6,
+   "gpu": 0,
+   "util_pct": 2.0,
+   "mem_used_mb": 4299.0,
+   "power_w": 10.0,
+   "temp_c": 38.0,
+   "sm_clock_mhz": 36
+  },
+  {
+   "t": 1790874491.6,
+   "gpu": 0,
+   "util_pct": 93.0,
+   "mem_used_mb": 4480.3,
+   "power_w": 260.0,
+   "temp_c": 40.0,
+   "sm_clock_mhz": 2947
+  },
+  {
+   "t": 1790874492.6,
+   "gpu": 0,
+   "util_pct": 89.0,
+   "mem_used_mb": 4489.6,
+   "power_w": 258.0,
+   "temp_c": 42.0,
+   "sm_clock_mhz": 2919
+  },
+  {
+   "t": 1790874493.6,
+   "gpu": 0,
+   "util_pct": 94.0,
+   "mem_used_mb": 4610.9,
+   "power_w": 279.0,
+   "temp_c": 43.0,
+   "sm_clock_mhz": 3002
+  },
+  {
+   "t": 1790874494.6,
+   "gpu": 0,
+   "util_pct": 90.0,
+   "mem_used_mb": 4593.6,
+   "power_w": 260.0,
+   "temp_c": 43.0,
+   "sm_clock_mhz": 2898
+  },
+  {
+   "t": 1790874495.6,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4593.6,
+   "power_w": 303.0,
+   "temp_c": 44.0,
+   "sm_clock_mhz": 3161
+  },
+  {
+   "t": 1790874496.6,
+   "gpu": 0,
+   "util_pct": 86.0,
+   "mem_used_mb": 4594.4,
+   "power_w": 251.0,
+   "temp_c": 44.0,
+   "sm_clock_mhz": 2812
+  },
+  {
+   "t": 1790874497.6,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4594.4,
+   "power_w": 303.0,
+   "temp_c": 45.0,
+   "sm_clock_mhz": 3142
+  },
+  {
+   "t": 1790874498.6,
+   "gpu": 0,
+   "util_pct": 86.0,
+   "mem_used_mb": 4595.3,
+   "power_w": 260.0,
+   "temp_c": 45.0,
+   "sm_clock_mhz": 2814
+  },
+  {
+   "t": 1790874499.61,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4595.3,
+   "power_w": 302.0,
+   "temp_c": 46.0,
+   "sm_clock_mhz": 3144
+  },
+  {
+   "t": 1790874500.61,
+   "gpu": 0,
+   "util_pct": 86.0,
+   "mem_used_mb": 4595.8,
+   "power_w": 252.0,
+   "temp_c": 45.0,
+   "sm_clock_mhz": 2776
+  },
+  {
+   "t": 1790874501.61,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4596.2,
+   "power_w": 302.0,
+   "temp_c": 46.0,
+   "sm_clock_mhz": 3119
+  },
+  {
+   "t": 1790874502.61,
+   "gpu": 0,
+   "util_pct": 86.0,
+   "mem_used_mb": 4596.7,
+   "power_w": 264.0,
+   "temp_c": 46.0,
+   "sm_clock_mhz": 2817
+  },
+  {
+   "t": 1790874503.61,
+   "gpu": 0,
+   "util_pct": 99.0,
+   "mem_used_mb": 4597.1,
+   "power_w": 299.0,
+   "temp_c": 47.0,
+   "sm_clock_mhz": 3133
+  },
+  {
+   "t": 1790874504.61,
+   "gpu": 0,
+   "util_pct": 86.0,
+   "mem_used_mb": 4591.6,
+   "power_w": 260.0,
+   "temp_c": 47.0,
+   "sm_clock_mhz": 2840
+  },
+  {
+   "t": 1790874505.61,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4591.6,
+   "power_w": 303.0,
+   "temp_c": 48.0,
+   "sm_clock_mhz": 3147
+  },
+  {
+   "t": 1790874506.61,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4591.6,
+   "power_w": 303.0,
+   "temp_c": 48.0,
+   "sm_clock_mhz": 3130
+  },
+  {
+   "t": 1790874507.61,
+   "gpu": 0,
+   "util_pct": 75.0,
+   "mem_used_mb": 4623.2,
+   "power_w": 221.0,
+   "temp_c": 48.0,
+   "sm_clock_mhz": 2553
+  },
+  {
+   "t": 1790874508.61,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4623.2,
+   "power_w": 304.0,
+   "temp_c": 48.0,
+   "sm_clock_mhz": 3141
+  },
+  {
+   "t": 1790874509.61,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4623.2,
+   "power_w": 303.0,
+   "temp_c": 49.0,
+   "sm_clock_mhz": 3125
+  },
+  {
+   "t": 1790874510.61,
+   "gpu": 0,
+   "util_pct": 99.0,
+   "mem_used_mb": 4714.3,
+   "power_w": 300.0,
+   "temp_c": 49.0,
+   "sm_clock_mhz": 3122
+  },
+  {
+   "t": 1790874511.61,
+   "gpu": 0,
+   "util_pct": 76.0,
+   "mem_used_mb": 4715.2,
+   "power_w": 235.0,
+   "temp_c": 48.0,
+   "sm_clock_mhz": 2497
+  },
+  {
+   "t": 1790874512.61,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4715.2,
+   "power_w": 303.0,
+   "temp_c": 49.0,
+   "sm_clock_mhz": 3125
+  },
+  {
+   "t": 1790874513.62,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4715.2,
+   "power_w": 302.0,
+   "temp_c": 50.0,
+   "sm_clock_mhz": 3115
+  },
+  {
+   "t": 1790874514.62,
+   "gpu": 0,
+   "util_pct": 90.0,
+   "mem_used_mb": 4715.6,
+   "power_w": 273.0,
+   "temp_c": 50.0,
+   "sm_clock_mhz": 2941
+  },
+  {
+   "t": 1790874515.62,
+   "gpu": 0,
+   "util_pct": 85.0,
+   "mem_used_mb": 4716.6,
+   "power_w": 246.0,
+   "temp_c": 49.0,
+   "sm_clock_mhz": 2667
+  },
+  {
+   "t": 1790874516.62,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4716.6,
+   "power_w": 302.0,
+   "temp_c": 50.0,
+   "sm_clock_mhz": 3115
+  },
+  {
+   "t": 1790874517.62,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4716.6,
+   "power_w": 303.0,
+   "temp_c": 51.0,
+   "sm_clock_mhz": 3110
+  },
+  {
+   "t": 1790874518.62,
+   "gpu": 0,
+   "util_pct": 75.0,
+   "mem_used_mb": 4717.3,
+   "power_w": 228.0,
+   "temp_c": 50.0,
+   "sm_clock_mhz": 2544
+  },
+  {
+   "t": 1790874519.62,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4717.3,
+   "power_w": 305.0,
+   "temp_c": 50.0,
+   "sm_clock_mhz": 3139
+  },
+  {
+   "t": 1790874520.62,
+   "gpu": 0,
+   "util_pct": 100.0,
+   "mem_used_mb": 4717.3,
+   "power_w": 303.0,
+   "temp_c": 51.0,
+   "sm_clock_mhz": 3124
+  },
+  {
+   "t": 1790874521.62,
+   "gpu": 0,
+   "util_pct": 99.0,
+   "mem_used_mb": 4717.3,
+   "power_w": 302.0,
+   "temp_c": 52.0,
+   "sm_clock_mhz": 3114
+  }
+ ],
+ "summary": {
+  "1024": {
+   "n_items": 5,
+   "outcomes": {
+    "answered": 5,
+    "malformed": 0,
+    "rejected_capacity": 0,
+    "timeout": 0,
+    "server_error": 0,
+    "connection_error": 0
+   },
+   "truncated": 0,
+   "accuracy": {
+    "r05": 1.0,
+    "r50": 1.0,
+    "r95": 1.0,
+    "ops": 0.8,
+    "sum": 0.8
+   },
+   "ttft_ms": {
+    "p50": 370.67,
+    "p95": 408.04
+   },
+   "latency_ms": {
+    "p50": 612.37,
+    "p95": 650.94
+   },
+   "decode_tok_s_mean": 226.05,
+   "prompt_tokens_mean": 962.6
+  },
+  "4096": {
+   "n_items": 5,
+   "outcomes": {
+    "answered": 5,
+    "malformed": 0,
+    "rejected_capacity": 0,
+    "timeout": 0,
+    "server_error": 0,
+    "connection_error": 0
+   },
+   "truncated": 0,
+   "accuracy": {
+    "r05": 0.8,
+    "r50": 1.0,
+    "r95": 1.0,
+    "ops": 0.6,
+    "sum": 0.6
+   },
+   "ttft_ms": {
+    "p50": 1634.65,
+    "p95": 1637.1
+   },
+   "latency_ms": {
+    "p50": 1902.29,
+    "p95": 1903.3
+   },
+   "decode_tok_s_mean": 206.01,
+   "prompt_tokens_mean": 3962.4
+  },
+  "8192": {
+   "n_items": 5,
+   "outcomes": {
+    "answered": 5,
+    "malformed": 0,
+    "rejected_capacity": 0,
+    "timeout": 0,
+    "server_error": 0,
+    "connection_error": 0
+   },
+   "truncated": 0,
+   "accuracy": {
+    "r05": 0.8,
+    "r50": 1.0,
+    "r95": 1.0,
+    "ops": 0.2,
+    "sum": 0.2
+   },
+   "ttft_ms": {
+    "p50": 3327.93,
+    "p95": 3402.93
+   },
+   "latency_ms": {
+    "p50": 3623.4,
+    "p95": 3700.54
+   },
+   "decode_tok_s_mean": 184.96,
+   "prompt_tokens_mean": 7933.6
+  }
+ }
+}

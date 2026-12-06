@@ -1,0 +1,6 @@
+# The harness itself is standard library only (Python 3.10+).
+# Install ONE serving engine separately, per its own instructions:
+#   vLLM (NVIDIA CUDA wheel, or the ROCm build for AMD Instinct)
+#   llama.cpp llama-server (CUDA, HIP or Vulkan build)
+# Optional, for exact token counts instead of chars/4:
+#   transformers
