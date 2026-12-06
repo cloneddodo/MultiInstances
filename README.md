@@ -375,3 +375,11 @@ earlier files, including four launch failures, are kept for the record.
 ## Licence
 
 Apache-2.0. See `LICENSE` and `NOTICE`. Copyright 2026 The Cloneddodo Team.
+
+## Trademarks
+
+NVIDIA is a trademark and/or registered trademark of NVIDIA Corporation in the
+U.S. and other countries. AMD and Radeon are trademarks of Advanced Micro
+Devices, Inc. Other product names are used for identification only and may be
+trademarks of their respective owners. This project is independent: it is not
+affiliated with, sponsored by or endorsed by any of these companies.
